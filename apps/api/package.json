@@ -1,0 +1,42 @@
+{
+  "name": "@twiggy/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./services/*": "./dist/services/*.js",
+    "./lib/*": "./dist/lib/*.js",
+    "./config/*": "./dist/config/*.js",
+    "./types/*": "./dist/types/*.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "db:seed": "tsx src/seed.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "node --import tsx --test src/tests/unit.test.ts src/tests/integration.test.ts"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^26.6.12",
+    "prisma": "^6.19.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@prisma/client": "^6.19.3",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "socket.io": "^4.8.1",
+    "zod": "^4.6.7"
+  }
+}

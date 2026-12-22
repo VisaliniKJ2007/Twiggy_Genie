@@ -1,0 +1,34 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,mcp,web -c blue,magenta,green \"npm run dev --workspace=@twiggy/api\" \"npm run dev --workspace=@twiggy/mcp-server\" \"npm run dev --workspace=@twiggy/web\"",
+    "dev:api": "npm run dev --workspace=@twiggy/api",
+    "dev:mcp": "npm run dev --workspace=@twiggy/mcp-server",
+    "dev:web": "npm run dev --workspace=@twiggy/web",
+    "build": "npm run build --workspace=@twiggy/api && npm run build --workspace=@twiggy/mcp-server && npm run build --workspace=@twiggy/web",
+    "test": "npm run test --workspace=@twiggy/api",
+    "eval": "tsx evaluation/run.ts",
+    "db:seed": "npm run db:seed --workspace=@twiggy/api"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prisma": "^6.19.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "esbuild@0.28.2": true
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3"
+  }
+}
